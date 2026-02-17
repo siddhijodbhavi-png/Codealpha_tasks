@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Accessible Music Player</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<div class="player" role="region" aria-label="Music Player">
+
+  <h2>🎵 My Music Player</h2>
+
+  <div class="song-info">
+    <h3 id="title">Title</h3>
+    <p id="artist">Artist</p>
+  </div>
+
+  <audio id="audio"></audio>
+
+  <!-- Progress -->
+  <div id="progressContainer" class="progress-container" aria-label="Song progress">
+    <div id="progress" class="progress"></div>
+  </div>
+
+  <div class="time">
+    <span id="current">0:00</span>
+    <span id="duration">0:00</span>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button id="prev" aria-label="Previous Song">⏮</button>
+    <button id="play" aria-label="Play Pause">▶</button>
+    <button id="next" aria-label="Next Song">⏭</button>
+  </div>
+
+  <!-- Volume -->
+  <div class="volume">
+    🔊
+    <input type="range" id="volume" min="0" max="1" step="0.01" />
+  </div>
+
+  <!-- Playlist -->
+  <ul id="playlist" aria-label="Playlist"></ul>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #4e73df, #1cc88a);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.player {
+  background: white;
+  padding: 25px;
+  width: 340px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.controls button {
+  font-size: 20px;
+  margin: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: none;
+  background: #4e73df;
+  color: white;
+}
+
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: #ddd;
+  margin: 10px 0;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.progress {
+  height: 6px;
+  width: 0;
+  background: #1cc88a;
+}
+
+#playlist {
+  list-style: none;
+  padding: 0;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+#playlist li {
+  padding: 6px;
+  cursor: pointer;
+}
+
+#playlist li:hover {
+  background: #f2f2f2;
+}
+
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("play");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+const progress = document.getElementById("progress");
+const progressContainer = document.getElementById("progressContainer");
+const title = document.getElementById("title");
+const artist = document.getElementById("artist");
+const current = document.getElementById("current");
+const durationEl = document.getElementById("duration");
+const volume = document.getElementById("volume");
+const playlist = document.getElementById("playlist");
+
+
+const songs = [
+  { name: "song1.mp3", title: "Chill Beat", artist: "Pixabay" },
+  { name: "song2.mp3", title: "Relax Mood", artist: "Mixkit" },
+  { name: "song3.mp3", title: "Night Walk", artist: "Free Music" }
+];
+
+let index = 0;
+
+
+// Load song
+function loadSong(song) {
+  audio.src = "songs/" + song.name;
+  title.innerText = song.title;
+  artist.innerText = song.artist;
+}
+
+
+// Play/Pause
+function togglePlay() {
+  if (audio.paused) {
+    audio.play();
+    playBtn.textContent = "⏸";
+  } else {
+    audio.pause();
+    playBtn.textContent = "▶";
+  }
+}
+
+
+// Next/Prev
+function nextSong() {
+  index = (index + 1) % songs.length;
+  loadSong(songs[index]);
+  audio.play();
+}
+
+function prevSong() {
+  index = (index - 1 + songs.length) % songs.length;
+  loadSong(songs[index]);
+  audio.play();
+}
+
+
+// Progress update
+audio.addEventListener("timeupdate", () => {
+  const percent = (audio.currentTime / audio.duration) * 100;
+  progress.style.width = percent + "%";
+
+  current.textContent = format(audio.currentTime);
+  durationEl.textContent = format(audio.duration);
+});
+
+
+// Seek
+progressContainer.addEventListener("click", e => {
+  audio.currentTime = (e.offsetX / progressContainer.clientWidth) * audio.duration;
+});
+
+
+// Volume
+volume.addEventListener("input", () => {
+  audio.volume = volume.value;
+});
+
+
+// Keyboard support
+document.addEventListener("keydown", e => {
+  if (e.code === "Space") togglePlay();
+  if (e.code === "ArrowRight") nextSong();
+  if (e.code === "ArrowLeft") prevSong();
+});
+
+
+// Playlist
+songs.forEach((song, i) => {
+  const li = document.createElement("li");
+  li.textContent = song.title;
+  li.onclick = () => {
+    index = i;
+    loadSong(song);
+    audio.play();
+  };
+  playlist.appendChild(li);
+});
+
+
+// Auto next
+audio.addEventListener("ended", nextSong);
+
+
+// Format time
+function format(t) {
+  if (!t) return "0:00";
+  const m = Math.floor(t / 60);
+  const s = Math.floor(t % 60).toString().padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+
+// Events
+playBtn.onclick = togglePlay;
+nextBtn.onclick = nextSong;
+prevBtn.onclick = prevSong;
+
+loadSong(songs[index]);

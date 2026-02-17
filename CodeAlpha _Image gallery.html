@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Velora </title>
+  <link rel="shortcut icon" href="./favicon.jpeg" type="image/x-icon">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      background-image: url(./bg1.jpg);
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 8px;
+      font-family: cursive;
+    }
+    p {
+      color:bisque;
+      font-size: 18px;
+      margin-bottom: 20px;
+      font-family: cursive;
+    }
+    .gallery-container {
+      width: 680px;
+      text-align: center;
+      position: relative;
+      margin-bottom: 30px;
+    }
+    #current-image {
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .controls button {
+      margin: 6px;
+      padding: 10px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background: #90caf9;
+      color: #fff;
+      transition: background 0.2s ease;
+    }
+    .controls button:hover {
+      background: #64b5f6;
+    }
+    .thumbnails {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .thumbnails img {
+      width: 100px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      opacity: 0.75;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .thumbnails img:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    .lightbox {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.8);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+    .lightbox span {
+      position: absolute;
+      top: 25px;
+      right: 40px;
+      font-size: 42px;
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Velora Gallery</h1>
+  <p>Curated through creativity</p>
+
+  <div class="gallery-container">
+    <img id="current-image" src="" alt="Gallery Image" onclick="openLightbox()">
+    <div class="controls">
+      <button onclick="prevImage()">Previous</button>
+      <button onclick="nextImage()">Next</button>
+      <button onclick="openLightbox()">Open Photo</button>
+    </div>
+    <div class="thumbnails" id="thumbs"></div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="">
+  </div>
+
+  <script>
+    let images = [
+      "https://picsum.photos/seed/pic1/800/500",
+      "https://picsum.photos/seed/pic2/800/500",
+      "https://th.bing.com/th/id/R.a175c4292db566f6cb5d4cdbe4c9359f?rik=YEK7fv47DhUQcg&riu=http%3a%2f%2fs1.picswalls.com%2fwallpapers%2f2015%2f12%2f12%2fbeautiful-photos_124417252_294.jpg&ehk=SS%2bnpQXbK5079a01kp%2fUWSuO5J%2fuwkLBKRlUpu6gsGM%3d&risl=&pid=ImgRaw&r=0",
+      "https://picsum.photos/seed/pic4/800/500",
+      "https://picsum.photos/seed/pic5/800/500",
+      "https://picsum.photos/seed/pic6/800/500"
+    ];
+
+    let currentIndex = 0;
+    const img = document.getElementById("current-image");
+    const thumbsDiv = document.getElementById("thumbs");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+
+    function showImage() {
+      img.src = images[currentIndex];
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage();
+    }
+
+    function prevImage() {
+      currentIndex--;
+      if (currentIndex < 0) currentIndex = images.length - 1;
+      showImage();
+    }
+
+    images.forEach((url, index) => {
+      let th = document.createElement("img");
+      th.src = url;
+      th.onclick = () => {
+        currentIndex = index;
+        showImage();
+      };
+      thumbsDiv.appendChild(th);
+    });
+
+    function openLightbox() {
+      lightbox.style.display = "flex";
+      lightboxImg.src = images[currentIndex];
+    }
+    function closeLightbox() {
+      lightbox.style.display = "none";
+    }
+
+    showImage();
+  </script>
+
+</body>
+</html>

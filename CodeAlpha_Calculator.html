@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>calculator</title>
+        <link rel="shortcut icon" href="./favicon.png" type="image/x-icon">
+
+    
+<script></script>
+<style>
+
+body{
+    margin:0;
+    min-height: 100vh;
+background-image: url(./bg5.jpeg);
+background-repeat: no-repeat;
+background-size: cover;
+ display:flex;
+ justify-content: center;
+
+}
+h2{
+text-align: center;
+text-decoration: solid;
+font-family:cursive;
+font-size:x-large;
+}
+.dispaly{
+
+width: 90%;
+height: 50px;
+margin: bottom 15px;
+font-size: 22px;
+text-align: right;
+padding-right: 10px;
+border:1px solid  #ccc;
+border-radius: 5px;
+text-align: center;
+display: block;
+grid-column: span 4;
+}
+
+.container{
+width: 320px;
+margin: 60px;
+padding: 20px;
+background-color:ghostwhite;
+border-radius: 10px;
+height:450px;
+display: grid;
+justify-items: center;
+border: 2px solid blueviolet;
+
+}
+button{
+outline:2px solid violet;
+height: 40px;
+width: 50px;
+font-size: 18px;
+border-color: black;
+border-radius: 5px;
+cursor: pointer;
+background-color:cornsilk;
+text-align: center;
+}
+button:hover{
+
+    background-color: #d0d0d0;
+}
+.buttons
+{
+display: flex;
+flex-wrap: wrap;
+gap:12px;
+width: 260px;
+
+
+}
+input{
+
+background-color:honeydew;
+height:30px;
+width: 300px;
+font-family: cursive;
+font-style: italic;
+border-radius: 5px;
+border-color:darkslategrey;
+}
+#btn2{
+
+    color:blue;
+    background-color: blanchedalmond;
+}
+#btn2:hover{
+    color:blue;
+    background-color: blanchedalmond;
+    height: 70px;
+    border-color: crimson;
+}
+</style>
+
+</head>
+    
+<body>
+    <div class="calcuator">
+
+ <center><h1>EasyCalc-simple calculations made easy !</h1>
+    <h2>Your Calculation Buddy</h2>
+   <div class="container">
+    
+    <!--input numbers-->
+            <i>lets start from here</i>
+    <input type="text" id="display" readonly placeholder="enter your numbers">
+
+
+
+  
+     <div class="calculator">
+        
+        <div class="buttons">
+            <button onclick="appendValue('9')">9</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('/')">÷</button>
+            <br>
+
+            <button onclick="appendValue('6')">6</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('*')">×</button>
+
+            <br>
+
+            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('-')">−</button>
+<br>
+
+
+            <button onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="appendValue('+')">+</button>
+ 
+<br>
+
+            <button id="btn2" onclick="clearDisplay()" style="grid-column: span 4;">AC</button>
+        </div>
+    </div>
+</div>
+
+</body>
+<script src="./script.js"></script>
+    </html>
